@@ -1,0 +1,118 @@
+.giqf-bar {
+  --giqf-bg: transparent;
+  --giqf-chip-bg: #ffffff;
+  --giqf-chip-hover-bg: #f1f3f4;
+  --giqf-chip-border: #dadce0;
+  --giqf-chip-text: #3c4043;
+  --giqf-active-bg: #e8f0fe;
+  --giqf-active-hover-bg: #d2e3fc;
+  --giqf-active-border: #1a73e8;
+  --giqf-active-text: #1967d2;
+  --giqf-clear-text: #5f6368;
+  --giqf-divider: #dadce0;
+  --giqf-focus-ring: #1a73e8;
+
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 20px 6px;
+  background: var(--giqf-bg);
+  font-family: "Google Sans", Roboto, Arial, sans-serif;
+  z-index: 10;
+}
+
+.giqf-bar[data-giqf-theme="dark"] {
+  --giqf-chip-bg: #202124;
+  --giqf-chip-hover-bg: #303134;
+  --giqf-chip-border: #5f6368;
+  --giqf-chip-text: #e8eaed;
+  --giqf-active-bg: #394457;
+  --giqf-active-hover-bg: #45536b;
+  --giqf-active-border: #8ab4f8;
+  --giqf-active-text: #8ab4f8;
+  --giqf-clear-text: #9aa0a6;
+  --giqf-divider: #3c4043;
+  --giqf-focus-ring: #8ab4f8;
+}
+
+@media (prefers-color-scheme: dark) {
+  .giqf-bar:not([data-giqf-theme="light"]) {
+    --giqf-chip-bg: #202124;
+    --giqf-chip-hover-bg: #303134;
+    --giqf-chip-border: #5f6368;
+    --giqf-chip-text: #e8eaed;
+    --giqf-active-bg: #394457;
+    --giqf-active-hover-bg: #45536b;
+    --giqf-active-border: #8ab4f8;
+    --giqf-active-text: #8ab4f8;
+    --giqf-clear-text: #9aa0a6;
+    --giqf-divider: #3c4043;
+    --giqf-focus-ring: #8ab4f8;
+  }
+}
+
+.giqf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.giqf-chip {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 16px;
+  border: 1px solid var(--giqf-chip-border);
+  background-color: var(--giqf-chip-bg);
+  color: var(--giqf-chip-text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.1px;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.giqf-chip:hover:not(:disabled) {
+  background-color: var(--giqf-chip-hover-bg);
+}
+
+.giqf-chip:focus-visible {
+  outline: 2px solid var(--giqf-focus-ring);
+  outline-offset: 2px;
+}
+
+.giqf-chip.giqf-active {
+  background-color: var(--giqf-active-bg);
+  border-color: var(--giqf-active-border);
+  color: var(--giqf-active-text);
+}
+
+.giqf-chip.giqf-active:hover:not(:disabled) {
+  background-color: var(--giqf-active-hover-bg);
+}
+
+.giqf-divider {
+  width: 1px;
+  height: 20px;
+  background-color: var(--giqf-divider);
+  margin: 0 2px;
+}
+
+.giqf-chip-clear {
+  color: var(--giqf-clear-text);
+  background-color: transparent;
+}
+
+.giqf-chip.giqf-disabled,
+.giqf-chip:disabled {
+  opacity: 0.45;
+  cursor: default;
+}

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Syntax check content.js
+        run: node --check content.js
+
+      - name: Run smoke tests
+        run: node tests/smoke.test.js
+
+      - name: Package extension archive
+        run: |
+          VERSION=$(node -p "require('./manifest.json').version")
+          mkdir -p dist
+          zip -j "dist/google-images-quick-filters-v${VERSION}.zip" manifest.json content.js styles.css LICENSE README.md
+
+      - name: Upload extension artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: google-images-quick-filters
+          path: dist/*.zip
