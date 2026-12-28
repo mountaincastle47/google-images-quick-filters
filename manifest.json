@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Google Images Quick Filters",
-  "version": "1.0.0",
-  "description": "Restores quick filter pills (HD, Tall, Square, Wide, Panoramic) on Google Images search results.",
+  "version": "2.0.0",
+  "description": "Restores quick filter pills (HD, Tall, Square, Wide, Panoramic) and adds all Google Advanced Image Search filters in a single aligned bar.",
   "content_scripts": [
     {
       "matches": [
